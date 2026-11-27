@@ -1,129 +1,953 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YojanaMitra - Scholarship & Scheme Checker</title>
-    <style>
-        body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; color: #333; }
-        .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        h1 { color: #0056b3; text-align: center; margin-bottom: 5px; }
-        p.subtitle { text-align: center; color: #666; margin-bottom: 25px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; font-weight: bold; margin-bottom: 5px; }
-        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; background: #0056b3; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 10px; }
-        button:hover { background: #004494; }
-        .results { margin-top: 30px; }
-        .card { border-left: 5px solid #28a745; background: #f9fff9; padding: 15px; margin-bottom: 15px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .card h3 { margin: 0 0 8px 0; color: #1e7e34; }
-        .badge { display: inline-block; background: #e2e8f0; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin-right: 5px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5846dc">
+<meta name="description" content="SchemeSync helps students discover scholarships and government schemes.">
+<title>SchemeSync | Scholarship Finder</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary:#5846dc;
+  --light:#f5f4ff;
+  --dark:#19213b;
+  --muted:#718096;
+  --border:#e7e8f0;
+  --green:#13865f;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+ font-family:Inter,Arial,sans-serif;
+ background:#f7f8fc;
+ color:var(--dark);
+}
+
+header{
+ background:white;
+ padding:16px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:10;
+ border-bottom:1px solid var(--border);
+}
+
+.logo{
+ font-size:24px;
+ font-weight:800;
+ color:var(--primary);
+}
+
+.logo span{color:var(--dark)}
+
+nav{display:flex;gap:23px;align-items:center}
+
+nav a{
+ text-decoration:none;
+ color:#5c657d;
+ font-size:13px;
+ font-weight:600;
+}
+
+nav a:hover{color:var(--primary)}
+
+button,.btn{
+ border:0;
+ cursor:pointer;
+ border-radius:9px;
+ font-weight:700;
+ text-decoration:none;
+ display:inline-block;
+}
+
+.primary{
+ background:var(--primary);
+ color:white;
+ padding:13px 21px;
+}
+
+.primary:hover{background:#4031b9}
+
+.secondary{
+ background:white;
+ color:var(--dark);
+ border:1px solid var(--border);
+ padding:13px 21px;
+}
+
+.hero{
+ padding:80px 7%;
+ background:linear-gradient(120deg,#eeecff,#fafaff,#e9f6ff);
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ align-items:center;
+ gap:35px;
+}
+
+.tag{
+ background:#e5e2ff;
+ color:var(--primary);
+ padding:8px 13px;
+ border-radius:30px;
+ font-size:11px;
+ font-weight:800;
+ display:inline-block;
+ margin-bottom:20px;
+}
+
+.hero h1{
+ font-size:clamp(36px,5vw,58px);
+ line-height:1.15;
+ letter-spacing:-2px;
+ margin-bottom:20px;
+}
+
+.hero h1 span{color:var(--primary)}
+
+.hero p{
+ color:var(--muted);
+ line-height:1.8;
+ max-width:530px;
+ margin-bottom:25px;
+}
+
+.hero-card{
+ background:white;
+ padding:27px;
+ border-radius:20px;
+ box-shadow:0 15px 50px #36306c12;
+}
+
+.hero-card h3{margin-bottom:15px}
+
+.hero-item{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:15px 0;
+ border-bottom:1px solid var(--border);
+}
+
+.hero-icon{
+ background:var(--light);
+ width:45px;
+ height:45px;
+ display:grid;
+ place-items:center;
+ border-radius:12px;
+ font-size:22px;
+}
+
+.hero-item small{
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+}
+
+.stats{
+ background:white;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ padding:25px 7%;
+ text-align:center;
+}
+
+.stats h2{color:var(--primary);font-size:26px}
+.stats p{color:var(--muted);font-size:12px;margin-top:6px}
+
+section{scroll-margin-top:80px}
+
+.section{padding:70px 7%}
+
+.heading{
+ text-align:center;
+ max-width:650px;
+ margin:0 auto 35px;
+}
+
+.heading h2{font-size:30px;margin-bottom:12px}
+
+.heading p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+}
+
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.feature{
+ background:white;
+ padding:25px;
+ border:1px solid var(--border);
+ border-radius:15px;
+}
+
+.feature-icon{font-size:28px;margin-bottom:15px}
+.feature h3{font-size:16px;margin-bottom:10px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.7}
+
+.form-section{background:#eeedff}
+
+.form-box{
+ max-width:850px;
+ margin:auto;
+ padding:32px;
+ border-radius:18px;
+ background:white;
+ box-shadow:0 15px 50px #302a6810;
+}
+
+.form-box h3{font-size:21px}
+
+.progress{
+ height:7px;
+ background:#ededf4;
+ border-radius:20px;
+ margin:20px 0 27px;
+ overflow:hidden;
+}
+
+.progress div{
+ height:100%;
+ width:0;
+ background:var(--primary);
+ transition:.3s;
+}
+
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:19px;
+ margin-top:23px;
+}
+
+.field label{
+ display:block;
+ font-size:13px;
+ font-weight:700;
+ margin-bottom:9px;
+}
+
+.field input,.field select,.field textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #dfe1eb;
+ border-radius:9px;
+ background:white;
+ outline:none;
+ color:var(--dark);
+}
+
+.field input:focus,.field select:focus{
+ border-color:var(--primary);
+}
+
+.full{grid-column:1/-1}
+
+.actions{
+ display:flex;
+ justify-content:space-between;
+ margin-top:25px;
+}
+
+.note{
+ background:#f3f3ff;
+ padding:13px;
+ margin-top:20px;
+ border-radius:9px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+}
+
+.results{display:none}
+
+.result-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:18px;
+}
+
+.scheme{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:22px;
+}
+
+.scheme h3{margin:13px 0;font-size:17px}
+
+.scheme p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+}
+
+.label{
+ background:#eae7ff;
+ color:var(--primary);
+ border-radius:30px;
+ padding:6px 10px;
+ font-size:11px;
+ font-weight:700;
+}
+
+.scheme a{
+ display:inline-block;
+ margin-top:15px;
+ color:var(--primary);
+ font-size:13px;
+ font-weight:700;
+ text-decoration:none;
+}
+
+.empty{
+ background:white;
+ padding:30px;
+ border-radius:14px;
+ text-align:center;
+ grid-column:1/-1;
+ color:var(--muted);
+}
+
+.checklist{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ margin-top:25px;
+ line-height:2;
+ font-size:14px;
+}
+
+.feedback{
+ max-width:600px;
+ margin:auto;
+ background:white;
+ padding:28px;
+ border-radius:16px;
+ border:1px solid var(--border);
+}
+
+.feedback select,.feedback textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ margin:12px 0;
+}
+
+.feedback textarea{min-height:110px;resize:vertical}
+
+footer{
+ background:#19213b;
+ color:white;
+ text-align:center;
+ padding:40px 7%;
+}
+
+footer p{
+ color:#b8bfd0;
+ font-size:13px;
+ line-height:1.9;
+ margin-top:12px;
+}
+
+footer a{color:#c5baff}
+
+.toast{
+ position:fixed;
+ bottom:20px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#19213b;
+ color:white;
+ padding:14px 22px;
+ border-radius:9px;
+ display:none;
+ z-index:30;
+ font-size:13px;
+}
+
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding-top:50px}
+ .features{grid-template-columns:1fr 1fr}
+ nav{gap:12px}
+}
+
+@media(max-width:550px){
+ header{padding:15px 5%}
+ nav{gap:9px;flex-wrap:wrap;justify-content:flex-end}
+ nav a{font-size:10px}
+ .hero{padding:45px 5%}
+ .section{padding:50px 5%}
+ .features,.result-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .form-box{padding:20px 16px}
+ .stats{padding:20px 3%}
+ .stats h2{font-size:20px}
+ .stats p{font-size:10px}
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-    <h1>YojanaMitra</h1>
-    <p class="subtitle">Find Scholarships & Government Schemes You Are Eligible For</p>
+<header>
+ <div class="logo">Scheme<span>Sync.</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#features">Features</a>
+  <a href="#eligibility">Eligibility</a>
+  <a href="#feedback">Feedback</a>
+  <a href="#eligibility" class="primary">Get Started</a>
+ </nav>
+</header>
 
-    <div class="form-group">
-        <label>Education Level</label>
-        <select id="education">
-            <option value="all">Select Education Level</option>
-            <option value="school">School (Class 1 - 12)</option>
-            <option value="undergrad">Undergraduate / College</option>
-            <option value="postgrad">Postgraduate</option>
-        </select>
-    </div>
+<main>
 
-    <div class="form-group">
-        <label>Annual Family Income (in ₹)</label>
-        <input type="number" id="income" placeholder="e.g. 200000">
-    </div>
+<!-- HOME -->
 
-    <div class="form-group">
-        <label>Category</label>
-        <select id="category">
-            <option value="all">All Categories</option>
-            <option value="General">General</option>
-            <option value="OBC">OBC</option>
-            <option value="SC/ST">SC / ST</option>
-        </select>
-    </div>
+<section class="hero" id="home">
+ <div>
+  <span class="tag">🎓 YOUR FUTURE STARTS HERE</span>
+  <h1>Find the right scholarship for your <span>bright future.</span></h1>
+  <p>
+   Discover scholarships and government schemes that match
+   your education, family income and eligibility.
+   One platform, multiple opportunities.
+  </p>
+  <a href="#eligibility" class="btn primary">Check Eligibility →</a>
+  <a href="#features" class="btn secondary">Explore More</a>
+ </div>
 
-    <button onclick="checkEligibility()">Check Eligible Schemes</button>
+ <div class="hero-card">
+  <h3>✨ Your opportunities await</h3>
+  <div class="hero-item">
+   <div class="hero-icon">🎓</div>
+   <div><b>Education Scholarships</b><small>Support for your studies</small></div>
+  </div>
+  <div class="hero-item">
+   <div class="hero-icon">💰</div>
+   <div><b>Financial Assistance</b><small>Find income-based support</small></div>
+  </div>
+  <div class="hero-item">
+   <div class="hero-icon">🏛️</div>
+   <div><b>Government Schemes</b><small>Explore opportunities</small></div>
+  </div>
+  <div class="hero-item">
+   <div class="hero-icon">📋</div>
+   <div><b>Document Checklist</b><small>Know what you need</small></div>
+  </div>
+ </div>
+</section>
 
-    <div class="results" id="results"></div>
+<div class="stats">
+ <div><h2>01</h2><p>Simple Form</p></div>
+ <div><h2>24/7</h2><p>Online Access</p></div>
+ <div><h2>100%</h2><p>Student Focused</p></div>
 </div>
 
+<!-- FEATURES -->
+
+<section class="section" id="features">
+ <div class="heading">
+  <h2>Everything in one place</h2>
+  <p>Discover opportunities and simplify your scholarship search.</p>
+ </div>
+
+ <div class="features">
+  <div class="feature">
+   <div class="feature-icon">🔍</div>
+   <h3>Smart Eligibility</h3>
+   <p>Find matching opportunities using your student details.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">🎓</div>
+   <h3>Scholarship Discovery</h3>
+   <p>Explore education assistance based on your background.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">📄</div>
+   <h3>Document Guide</h3>
+   <p>Understand the common documents needed for applications.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">📱</div>
+   <h3>Mobile Friendly</h3>
+   <p>Access SchemeSync from your laptop or smartphone.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">🏛️</div>
+   <h3>Official Resources</h3>
+   <p>Find links to government scholarship portals.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">💬</div>
+   <h3>Student Feedback</h3>
+   <p>Share your experience and suggestions.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ELIGIBILITY -->
+
+<section class="section form-section" id="eligibility">
+ <div class="heading">
+  <h2>Check Your Eligibility</h2>
+  <p>Enter your details to discover matching scholarship opportunities.</p>
+ </div>
+
+ <div class="form-box">
+  <h3 id="formTitle">Personal Information</h3>
+  <div class="progress"><div id="progressBar"></div></div>
+
+  <form id="studentForm">
+
+   <div id="step1">
+    <div class="form-grid">
+
+     <div class="field">
+      <label>Full Name *</label>
+      <input id="name" required placeholder="Enter full name">
+     </div>
+
+     <div class="field">
+      <label>Age *</label>
+      <input id="age" type="number" min="10" max="100" required placeholder="Enter age">
+     </div>
+
+     <div class="field">
+      <label>Gender *</label>
+      <select id="gender" required>
+       <option value="">Select gender</option>
+       <option>Male</option>
+       <option>Female</option>
+       <option>Other</option>
+       <option>Prefer not to say</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label>State *</label>
+      <select id="state" required>
+       <option value="">Select state</option>
+       <option>Karnataka</option>
+       <option>Maharashtra</option>
+       <option>Tamil Nadu</option>
+       <option>Kerala</option>
+       <option>Andhra Pradesh</option>
+       <option>Telangana</option>
+       <option>Other</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label>Category *</label>
+      <select id="category" required>
+       <option value="">Select category</option>
+       <option>General</option>
+       <option>OBC</option>
+       <option>SC</option>
+       <option>ST</option>
+       <option>EWS</option>
+       <option>Other</option>
+       <option>Prefer not to say</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label>Annual Family Income *</label>
+      <select id="income" required>
+       <option value="">Select income</option>
+       <option value="100000">Below ₹1 lakh</option>
+       <option value="250000">₹1–2.5 lakh</option>
+       <option value="500000">₹2.5–5 lakh</option>
+       <option value="800000">₹5–8 lakh</option>
+       <option value="1000001">Above ₹8 lakh</option>
+      </select>
+     </div>
+    </div>
+
+    <div class="actions">
+     <button type="button" class="primary" onclick="nextStep()">Continue →</button>
+    </div>
+   </div>
+
+   <div id="step2" style="display:none">
+    <div class="form-grid">
+
+     <div class="field">
+      <label>Education Level *</label>
+      <select id="education" required>
+       <option value="">Select education</option>
+       <option>10th</option>
+       <option>12th</option>
+       <option>Diploma</option>
+       <option>Undergraduate</option>
+       <option>Postgraduate</option>
+       <option>PhD</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label>Course *</label>
+      <select id="course" required>
+       <option value="">Select course</option>
+       <option>Engineering</option>
+       <option>Medical</option>
+       <option>Arts</option>
+       <option>Commerce</option>
+       <option>Science</option>
+       <option>Diploma</option>
+       <option>Other</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label>Current Year *</label>
+      <select id="year" required>
+       <option value="">Select year</option>
+       <option>1st Year</option>
+       <option>2nd Year</option>
+       <option>3rd Year</option>
+       <option>4th Year</option>
+       <option>Final Year</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label>Previous Exam Percentage *</label>
+      <input id="marks" type="number" min="0" max="100" step="0.01" required placeholder="Example: 75">
+     </div>
+
+     <div class="field">
+      <label>College Type *</label>
+      <select id="college" required>
+       <option value="">Select college</option>
+       <option>Government</option>
+       <option>Government Aided</option>
+       <option>Private</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label>Accommodation *</label>
+      <select id="hostel" required>
+       <option value="">Select</option>
+       <option>Hosteller</option>
+       <option>Day Scholar</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label>Person with Disability?</label>
+      <select id="disability">
+       <option>No</option>
+       <option>Yes</option>
+       <option>Prefer not to say</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label>Previous Scholarship?</label>
+      <select id="previous">
+       <option>No</option>
+       <option>Yes</option>
+      </select>
+     </div>
+    </div>
+
+    <div class="note">
+     Your information is processed in your browser in this demo.
+     It is not saved to a database or sent to a server.
+    </div>
+
+    <div class="actions">
+     <button type="button" class="secondary" onclick="prevStep()">← Back</button>
+     <button type="submit" class="primary">Find Scholarships →</button>
+    </div>
+   </div>
+
+  </form>
+ </div>
+</section>
+
+<!-- RESULTS -->
+
+<section class="section results" id="results">
+ <div class="heading">
+  <span class="tag">YOUR RESULTS</span>
+  <h2 id="resultHeading">Matching Scholarships</h2>
+  <p id="resultDescription"></p>
+ </div>
+
+ <div class="result-grid" id="resultGrid"></div>
+
+ <div class="checklist">
+  <h3>📋 Common Document Checklist</h3>
+  <p>
+   □ Aadhaar card (where required)<br>
+   □ Income certificate<br>
+   □ Previous marks card<br>
+   □ Caste certificate (if applicable)<br>
+   □ Domicile certificate (if applicable)<br>
+   □ Bonafide certificate<br>
+   □ Bank passbook (where required)
+  </p>
+ </div>
+
+ <div style="text-align:center;margin-top:25px">
+  <button class="primary" onclick="resetForm()">Check Again</button>
+ </div>
+
+ <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:20px">
+  Demo matches only. Always verify eligibility with the official department.
+ </p>
+</section>
+
+<!-- FEEDBACK -->
+
+<section class="section" id="feedback">
+ <div class="heading">
+  <h2>Share Your Feedback 💜</h2>
+  <p>Your feedback helps improve SchemeSync for students.</p>
+ </div>
+
+ <form class="feedback" id="feedbackForm">
+  <label>How would you rate our website?</label>
+  <select id="rating" required>
+   <option value="">Select rating</option>
+   <option>Excellent</option>
+   <option>Very Good</option>
+   <option>Good</option>
+   <option>Average</option>
+   <option>Needs Improvement</option>
+  </select>
+
+  <label>Your Suggestions</label>
+  <textarea id="suggestion" required placeholder="Write your feedback here..."></textarea>
+
+  <button class="primary" style="width:100%">Submit Feedback →</button>
+ </form>
+</section>
+
+</main>
+
+<footer>
+ <div class="logo" style="color:#a99bff">Scheme<span style="color:white">Sync.</span></div>
+ <p>Making scholarship discovery simple and accessible for every student.</p>
+ <p>
+  <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal</a> |
+  <a href="https://ssp.postmatric.karnataka.gov.in/" target="_blank" rel="noopener">Karnataka SSP</a> |
+  <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">MyScheme</a>
+ </p>
+ <p>© 2026 SchemeSync | Community Project</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
 <script>
-    // Sample Database of Schemes (You can add more here later!)
-    const schemes = [
-        {
-            name: "National Means-cum-Merit Scholarship (NMMS)",
-            education: "school",
-            maxIncome: 350000,
-            category: ["General", "OBC", "SC/ST"],
-            benefit: "₹12,000 per year for meritorious students from economically weaker sections."
-        },
-        {
-            name: "Post-Matric Scholarship for SC/ST Students",
-            education: "undergrad",
-            maxIncome: 250000,
-            category: ["SC/ST"],
-            benefit: "Full tuition fee reimbursement plus monthly maintenance allowance."
-        },
-        {
-            name: "AICTE Pragati Scholarship for Technical Education",
-            education: "undergrad",
-            maxIncome: 800000,
-            category: ["General", "OBC", "SC/ST"],
-            benefit: "₹50,000 per annum for every year of study for degree/diploma students."
-        },
-        {
-            name: "PM Vidya Lakshmi Education Loan Subsidy",
-            education: "postgrad",
-            maxIncome: 450000,
-            category: ["General", "OBC", "SC/ST"],
-            benefit: "Full interest subsidy during the moratorium period for higher education loans."
-        }
-    ];
 
-    function checkEligibility() {
-        const edu = document.getElementById("education").value;
-        const income = Number(document.getElementById("income").value);
-        const cat = document.getElementById("category").value;
-        const resultsDiv = document.getElementById("results");
+// DEMO SCHOLARSHIP DATABASE
+// These are illustrative matching rules, not verified live scheme criteria.
 
-        if (!income || edu === "all") {
-            resultsDiv.innerHTML = "<p style='color:red;'>Please select your education level and enter your family income.</p>";
-            return;
-        }
+const schemes = [
+ {
+  name:"Post-Matric Scholarship (SC)",
+  category:"SC",income:250000,marks:0,
+  description:"Illustrative educational assistance for eligible SC students.",
+  link:"https://scholarships.gov.in/",
+  type:"Category Based"
+ },
+ {
+  name:"Post-Matric Scholarship (ST)",
+  category:"ST",income:250000,marks:0,
+  description:"Illustrative educational assistance for eligible ST students.",
+  link:"https://scholarships.gov.in/",
+  type:"Category Based"
+ },
+ {
+  name:"OBC Education Assistance",
+  category:"OBC",income:250000,marks:0,
+  description:"Example of education assistance for eligible OBC students.",
+  link:"https://ssp.postmatric.karnataka.gov.in/",
+  type:"Education Support"
+ },
+ {
+  name:"EWS Education Support",
+  category:"EWS",income:800000,marks:0,
+  description:"Illustrative support for students meeting applicable EWS rules.",
+  link:"https://www.myscheme.gov.in/",
+  type:"Income Based"
+ },
+ {
+  name:"Merit Based Scholarship",
+  category:"ALL",income:500000,marks:75,
+  description:"Example of a merit-based education opportunity.",
+  link:"https://scholarships.gov.in/",
+  type:"Merit Based"
+ },
+ {
+  name:"Girls Education Support",
+  category:"ALL",income:500000,marks:0,
+  gender:"Female",
+  description:"Example of an education opportunity for eligible female students.",
+  link:"https://www.myscheme.gov.in/",
+  type:"Gender Based"
+ },
+ {
+  name:"General Student Assistance",
+  category:"ALL",income:250000,marks:0,
+  description:"Illustrative financial support for students from lower-income families.",
+  link:"https://www.myscheme.gov.in/",
+  type:"Financial Support"
+ }
+];
 
-        const matched = schemes.filter(scheme => {
-            const matchEdu = scheme.education === edu;
-            const matchIncome = income <= scheme.maxIncome;
-            const matchCat = cat === "all" || scheme.category.includes(cat);
-            return matchEdu && matchIncome && matchCat;
-        });
+// STEP NAVIGATION
 
-        if (matched.length === 0) {
-            resultsDiv.innerHTML = "<p>No matching schemes found for these exact criteria. Try adjusting the filters.</p>";
-            return;
-        }
+function nextStep(){
+ const fields=document.querySelectorAll("#step1 input,#step1 select");
 
-        resultsDiv.innerHTML = `<h2>You are eligible for ${matched.length} scheme(s):</h2>`;
-        matched.forEach(s => {
-            resultsDiv.innerHTML += `
-                <div class="card">
-                    <h3>${s.name}</h3>
-                    <p>${s.benefit}</p>
-                    <span class="badge">Max Income: ₹${s.maxIncome.toLocaleString()}</span>
-                    <span class="badge">Categories: ${s.category.join(", ")}</span>
-                </div>
-            `;
-        });
-    }
+ for(const field of fields){
+  if(!field.reportValidity()) return;
+ }
+
+ document.getElementById("step1").style.display="none";
+ document.getElementById("step2").style.display="block";
+ document.getElementById("formTitle").textContent="Educational Information";
+ document.getElementById("progressBar").style.width="100%";
+}
+
+function prevStep(){
+ document.getElementById("step2").style.display="none";
+ document.getElementById("step1").style.display="block";
+ document.getElementById("formTitle").textContent="Personal Information";
+ document.getElementById("progressBar").style.width="0%";
+}
+
+// ELIGIBILITY MATCHING
+
+document.getElementById("studentForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ if(!this.reportValidity())return;
+
+ const student={
+  name:document.getElementById("name").value.trim(),
+  gender:document.getElementById("gender").value,
+  category:document.getElementById("category").value,
+  income:Number(document.getElementById("income").value),
+  marks:Number(document.getElementById("marks").value)
+ };
+
+ const matches=schemes.filter(s=>{
+  const categoryMatch=s.category==="ALL"||s.category===student.category;
+  const incomeMatch=student.income<=s.income;
+  const marksMatch=student.marks>=s.marks;
+  const genderMatch=!s.gender||s.gender===student.gender;
+
+  return categoryMatch&&incomeMatch&&marksMatch&&genderMatch;
+ });
+
+ displayResults(student,matches);
+});
+
+// RESULTS
+
+function displayResults(student,matches){
+ const grid=document.getElementById("resultGrid");
+ grid.innerHTML="";
+
+ document.getElementById("resultHeading").textContent=
+  "Hello, "+student.name+"!";
+
+ document.getElementById("resultDescription").textContent=
+  "We found "+matches.length+" possible matches using our demonstration rules.";
+
+ if(matches.length===0){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.innerHTML="<h3>No demo matches found.</h3><p>Explore official portals to find other opportunities.</p><a href='https://www.myscheme.gov.in/' target='_blank'>Explore MyScheme →</a>";
+  grid.appendChild(empty);
+ }else{
+  matches.forEach(s=>{
+   const card=document.createElement("div");
+   card.className="scheme";
+
+   const badge=document.createElement("span");
+   badge.className="label";
+   badge.textContent=s.type;
+
+   const title=document.createElement("h3");
+   title.textContent=s.name;
+
+   const desc=document.createElement("p");
+   desc.textContent=s.description;
+
+   const link=document.createElement("a");
+   link.href=s.link;
+   link.target="_blank";
+   link.rel="noopener";
+   link.textContent="Visit Official Portal →";
+
+   const disclaimer=document.createElement("p");
+   disclaimer.style.marginTop="12px";
+   disclaimer.style.fontSize="11px";
+   disclaimer.textContent="Demo match only. Verify current scheme rules.";
+
+   card.append(badge,title,desc,link,disclaimer);
+   grid.appendChild(card);
+  });
+ }
+
+ const results=document.getElementById("results");
+ results.style.display="block";
+ results.scrollIntoView({behavior:"smooth"});
+}
+
+// RESET
+
+function resetForm(){
+ document.getElementById("studentForm").reset();
+ document.getElementById("results").style.display="none";
+ document.getElementById("step2").style.display="none";
+ document.getElementById("step1").style.display="block";
+ document.getElementById("formTitle").textContent="Personal Information";
+ document.getElementById("progressBar").style.width="0%";
+ document.getElementById("eligibility").scrollIntoView({behavior:"smooth"});
+}
+
+// FEEDBACK DEMO
+
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.style.display="block";
+ setTimeout(()=>el.style.display="none",3000);
+}
+
+document.getElementById("feedbackForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ toast("Thank you for your feedback!");
+ this.reset();
+});
+
 </script>
 
 </body>
