@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YojanaMitra - Scholarship & Scheme Checker</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0056b3; text-align: center; margin-bottom: 5px; }
+        p.subtitle { text-align: center; color: #666; margin-bottom: 25px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #0056b3; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #004494; }
+        .results { margin-top: 30px; }
+        .card { border-left: 5px solid #28a745; background: #f9fff9; padding: 15px; margin-bottom: 15px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .card h3 { margin: 0 0 8px 0; color: #1e7e34; }
+        .badge { display: inline-block; background: #e2e8f0; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>YojanaMitra</h1>
+    <p class="subtitle">Find Scholarships & Government Schemes You Are Eligible For</p>
+
+    <div class="form-group">
+        <label>Education Level</label>
+        <select id="education">
+            <option value="all">Select Education Level</option>
+            <option value="school">School (Class 1 - 12)</option>
+            <option value="undergrad">Undergraduate / College</option>
+            <option value="postgrad">Postgraduate</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Annual Family Income (in ₹)</label>
+        <input type="number" id="income" placeholder="e.g. 200000">
+    </div>
+
+    <div class="form-group">
+        <label>Category</label>
+        <select id="category">
+            <option value="all">All Categories</option>
+            <option value="General">General</option>
+            <option value="OBC">OBC</option>
+            <option value="SC/ST">SC / ST</option>
+        </select>
+    </div>
+
+    <button onclick="checkEligibility()">Check Eligible Schemes</button>
+
+    <div class="results" id="results"></div>
+</div>
+
+<script>
+    // Sample Database of Schemes (You can add more here later!)
+    const schemes = [
+        {
+            name: "National Means-cum-Merit Scholarship (NMMS)",
+            education: "school",
+            maxIncome: 350000,
+            category: ["General", "OBC", "SC/ST"],
+            benefit: "₹12,000 per year for meritorious students from economically weaker sections."
+        },
+        {
+            name: "Post-Matric Scholarship for SC/ST Students",
+            education: "undergrad",
+            maxIncome: 250000,
+            category: ["SC/ST"],
+            benefit: "Full tuition fee reimbursement plus monthly maintenance allowance."
+        },
+        {
+            name: "AICTE Pragati Scholarship for Technical Education",
+            education: "undergrad",
+            maxIncome: 800000,
+            category: ["General", "OBC", "SC/ST"],
+            benefit: "₹50,000 per annum for every year of study for degree/diploma students."
+        },
+        {
+            name: "PM Vidya Lakshmi Education Loan Subsidy",
+            education: "postgrad",
+            maxIncome: 450000,
+            category: ["General", "OBC", "SC/ST"],
+            benefit: "Full interest subsidy during the moratorium period for higher education loans."
+        }
+    ];
+
+    function checkEligibility() {
+        const edu = document.getElementById("education").value;
+        const income = Number(document.getElementById("income").value);
+        const cat = document.getElementById("category").value;
+        const resultsDiv = document.getElementById("results");
+
+        if (!income || edu === "all") {
+            resultsDiv.innerHTML = "<p style='color:red;'>Please select your education level and enter your family income.</p>";
+            return;
+        }
+
+        const matched = schemes.filter(scheme => {
+            const matchEdu = scheme.education === edu;
+            const matchIncome = income <= scheme.maxIncome;
+            const matchCat = cat === "all" || scheme.category.includes(cat);
+            return matchEdu && matchIncome && matchCat;
+        });
+
+        if (matched.length === 0) {
+            resultsDiv.innerHTML = "<p>No matching schemes found for these exact criteria. Try adjusting the filters.</p>";
+            return;
+        }
+
+        resultsDiv.innerHTML = `<h2>You are eligible for ${matched.length} scheme(s):</h2>`;
+        matched.forEach(s => {
+            resultsDiv.innerHTML += `
+                <div class="card">
+                    <h3>${s.name}</h3>
+                    <p>${s.benefit}</p>
+                    <span class="badge">Max Income: ₹${s.maxIncome.toLocaleString()}</span>
+                    <span class="badge">Categories: ${s.category.join(", ")}</span>
+                </div>
+            `;
+        });
+    }
+</script>
+
+</body>
+</html>
