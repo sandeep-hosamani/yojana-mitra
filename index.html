@@ -1,220 +1,959 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YojanaMitra - ಯೋಜನಾ ಮಿತ್ರ | Scholarship & Scheme Checker</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SchemeSync</title>
 
-    <!-- PASTE YOUR GOOGLE VERIFICATION TAG RIGHT BELOW THIS LINE IF NEEDED -->
-    
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
 
-    <meta name="description" content="Find eligible Karnataka and Indian Government Scholarships and Welfare Schemes in English and Kannada.">
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#1e3a8a">
+body {
+    background:#f4f2ff;
+    color:#222344;
+}
 
-    <style>
-        :root {
-            --primary: #1e40af;
-            --primary-light: #3b82f6;
-            --accent: #059669;
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --text: #0f172a;
-            --muted: #64748b;
-            --border: #e2e8f0;
-        }
+header {
+    background:#17153d;
+    color:white;
+    padding:12px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', 'Noto Sans Kannada', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+.logo {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:23px;
+    font-weight:bold;
+}
 
-        /* Header & Language Toggle */
-        header {
-            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-            color: white;
-            padding: 20px 20px 48px;
-            text-align: center;
-            position: relative;
-        }
-        .lang-bar {
-            display: flex;
-            justify-content: flex-end;
-            max-width: 820px;
-            margin: 0 auto 12px;
-        }
-        .lang-switch {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 4px;
-            border-radius: 25px;
-            display: inline-flex;
-            gap: 4px;
-        }
-        .lang-btn {
-            border: none;
-            background: transparent;
-            color: white;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .lang-btn.active {
-            background: white;
-            color: var(--primary);
-        }
+.logo img {
+    width:45px;
+    height:45px;
+    object-fit:cover;
+    border-radius:10px;
+}
 
-        header h1 { font-size: 28px; font-weight: 800; }
-        header p { opacity: 0.92; font-size: 15px; max-width: 560px; margin: 6px auto 0; }
+.logo span {color:#b9a8ff;}
 
-        /* Container & Filter Box */
-        .container { max-width: 820px; margin: -28px auto 40px; padding: 0 16px; }
-        .filter-box {
-            background: var(--card);
-            padding: 24px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
-            border: 1px solid var(--border);
-        }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-        .form-group label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 6px; }
-        input, select {
-            width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 8px;
-            font-size: 15px; background: #f8fafc; color: var(--text);
-        }
-        input:focus, select:focus { outline: none; border-color: var(--primary-light); background: #fff; }
+.header-right {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
 
-        .btn-row { display: flex; gap: 12px; margin-top: 20px; }
-        .btn-primary {
-            flex: 1; padding: 14px; background: var(--primary); color: white; border: none;
-            border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer;
-        }
-        .btn-primary:hover { background: #1e3a8a; }
-        .btn-reset {
-            padding: 14px 20px; background: #e2e8f0; color: #334155; border: none;
-            border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;
-        }
+nav button {
+    background:transparent;
+    color:white;
+    border:0;
+    padding:9px;
+    cursor:pointer;
+}
 
-        /* Results & Tabs */
-        .results-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 28px 0 14px; gap: 10px; }
-        .results-header h2 { font-size: 19px; }
-        .search-bar { padding: 9px 14px; border-radius: 8px; border: 1.5px solid var(--border); width: 240px; font-size: 14px; }
+#language {
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #b9a8ff;
+    background:#fff;
+    color:#17153d;
+    cursor:pointer;
+    font-weight:bold;
+}
 
-        .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
-        .tab {
-            padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border);
-            background: white; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
-        }
-        .tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+.screen {
+    display:none;
+    min-height:85vh;
+    padding:45px 7%;
+}
 
-        /* Cards */
-        .card {
-            background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 16px;
-            border: 1px solid var(--border); border-left: 5px solid var(--accent);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-        }
-        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-        .card h3 { font-size: 18px; color: #0f172a; }
-        .tag-type { background: #dbeafe; color: #1e40af; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
-        .card p { font-size: 14.5px; color: #475569; margin-bottom: 14px; }
-        .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-        .badge { background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+.screen.active {display:block;}
 
-        .card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-apply {
-            background: var(--accent); color: white; text-decoration: none; padding: 9px 16px;
-            border-radius: 7px; font-size: 13.5px; font-weight: 700;
-        }
-        .btn-docs {
-            background: #f8fafc; color: var(--primary); border: 1.5px solid #cbd5e1;
-            padding: 8px 14px; border-radius: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer;
-        }
+.home {
+    display:none;
+    min-height:85vh;
+    background:linear-gradient(135deg,#17153d,#5141a8);
+    color:white;
+    text-align:center;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
 
-        /* Modal */
-        .modal-overlay {
-            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
-            justify-content: center; align-items: center; padding: 16px; z-index: 1000;
-        }
-        .modal { background: white; max-width: 440px; width: 100%; border-radius: 14px; padding: 24px; }
-        .modal h3 { margin-bottom: 12px; color: var(--primary); }
-        .modal ul { margin-left: 20px; margin-bottom: 20px; color: #334155; font-size: 14.5px; }
-        .modal li { margin-bottom: 6px; }
-        .modal button { width: 100%; padding: 11px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.home.active {display:flex;}
 
-        footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 30px; }
-    </style>
+.app-icon {
+    width:165px;
+    height:165px;
+    object-fit:cover;
+    border-radius:28px;
+    margin-bottom:25px;
+    box-shadow:0 12px 35px #0005;
+}
+
+.home h1 {
+    font-size:clamp(32px,6vw,52px);
+    margin-bottom:15px;
+}
+
+.home h1 span {color:#c8baff;}
+
+.home p {
+    max-width:650px;
+    line-height:1.8;
+    color:#e5e0ff;
+    margin-bottom:25px;
+}
+
+.btn {
+    background:#a797ff;
+    color:#17153d;
+    border:0;
+    border-radius:9px;
+    padding:14px 24px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn:hover {background:#c8bcff;}
+
+.secondary {
+    background:#e8e3ff;
+    color:#493a9c;
+}
+
+h2 {
+    text-align:center;
+    margin-bottom:12px;
+    font-size:30px;
+}
+
+.subtitle {
+    text-align:center;
+    color:#73748d;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+.card {
+    background:white;
+    max-width:900px;
+    margin:auto;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 8px 30px #29205b12;
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.field label {
+    display:block;
+    font-weight:bold;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.field input,.field select {
+    width:100%;
+    padding:13px;
+    border:1px solid #d9d7e8;
+    border-radius:8px;
+    background:#fcfbff;
+    outline:none;
+}
+
+.field input:focus,.field select:focus {
+    border-color:#705cda;
+}
+
+.buttons {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+.notice {
+    background:#fff5dd;
+    color:#75551a;
+    padding:14px;
+    border-radius:8px;
+    font-size:13px;
+    line-height:1.7;
+    margin-top:20px;
+}
+
+.result-card {
+    background:white;
+    max-width:850px;
+    padding:23px;
+    margin:15px auto;
+    border-radius:13px;
+    border-left:5px solid #6b55ce;
+    box-shadow:0 5px 20px #29205b10;
+}
+
+.result-card h3 {margin-bottom:10px;}
+
+.result-card p {
+    color:#676981;
+    line-height:1.7;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.result-card a {
+    display:inline-block;
+    color:#6049c3;
+    font-weight:bold;
+    margin-top:10px;
+    text-decoration:none;
+}
+
+.no-result {
+    background:white;
+    max-width:750px;
+    padding:25px;
+    margin:auto;
+    border-radius:12px;
+    text-align:center;
+    line-height:1.8;
+}
+
+footer {
+    background:#17153d;
+    color:white;
+    padding:25px;
+    text-align:center;
+    font-size:13px;
+}
+
+footer p {margin-top:8px;color:#d2cdee;}
+
+@media(max-width:650px) {
+    header {justify-content:center;}
+    .header-right {justify-content:center;flex-wrap:wrap;}
+    .form-grid {grid-template-columns:1fr;}
+    .card {padding:20px;}
+    .screen {padding:35px 5%;}
+}
+</style>
 </head>
+
 <body>
 
 <header>
-    <div class="lang-bar">
-        <div class="lang-switch">
-            <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">English</button>
-            <button class="lang-btn" id="btn-kn" onclick="setLanguage('kn')">ಕನ್ನಡ</button>
-        </div>
+
+    <div class="logo">
+        <img src="SchemeSync-icon-250KB.png" alt="SchemeSync Logo">
+        <span>SchemeSync</span>
     </div>
-    <h1 id="ui-title">YojanaMitra</h1>
-    <p id="ui-subtitle">Smart Eligibility Checker for Karnataka & Central Government Scholarships and Welfare Schemes</p>
+
+    <div class="header-right">
+
+        <nav>
+            <button onclick="showScreen('home')" data-i18n="home">Home</button>
+            <button onclick="showScreen('details')" data-i18n="studentDetails">Student Details</button>
+        </nav>
+
+        <select id="language" onchange="changeLanguage(this.value)"
+        aria-label="Choose language">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+        </select>
+
+    </div>
 </header>
 
-<div class="container">
-    <div class="filter-box">
-        <div class="grid">
-            <div class="form-group">
-                <label id="lbl-state">State / Domicile</label>
-                <select id="state">
-                    <option value="Karnataka" id="opt-ka">Karnataka</option>
-                    <option value="Other" id="opt-other">Other Indian State</option>
-                </select>
+<!-- INTERFACE 1: HOME -->
+
+<section id="home" class="screen home active">
+
+    <img src="SchemeSync-icon-250KB.png"
+    class="app-icon" alt="SchemeSync Icon">
+
+    <h1>
+        <span data-i18n="welcome">Welcome to</span>
+        <span>SchemeSync</span>
+    </h1>
+
+    <p data-i18n="intro">
+        Scholarship and Government Scheme Eligibility Checker.
+        Find scholarship opportunities based on your educational
+        background, category and family income.
+    </p>
+
+    <button class="btn" onclick="showScreen('details')"
+    data-i18n="getStarted">Get Started →</button>
+
+    <p style="margin-top:25px" data-i18n="tagline">
+        Find • Check • Apply
+    </p>
+
+</section>
+
+<!-- INTERFACE 2: STUDENT DETAILS -->
+
+<section id="details" class="screen">
+
+    <h2 data-i18n="formTitle">Student Information</h2>
+
+    <p class="subtitle" data-i18n="formSubtitle">
+        Enter your details to discover matching scholarships.
+    </p>
+
+    <div class="card">
+
+        <form id="studentForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label data-i18n="name">Full Name *</label>
+                    <input id="name" type="text" required
+                    data-placeholder="namePlaceholder"
+                    placeholder="Enter your name">
+                </div>
+
+                <div class="field">
+                    <label data-i18n="age">Age *</label>
+                    <input id="age" type="number" min="1"
+                    max="100" required
+                    data-placeholder="agePlaceholder"
+                    placeholder="Enter age">
+                </div>
+
+                <div class="field">
+                    <label data-i18n="gender">Gender *</label>
+                    <select id="gender" required>
+                        <option value="" data-i18n="selectGender">Select gender</option>
+                        <option value="Male" data-i18n="male">Male</option>
+                        <option value="Female" data-i18n="female">Female</option>
+                        <option value="Other" data-i18n="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label data-i18n="state">State *</label>
+                    <select id="state" required>
+                        <option value="" data-i18n="selectState">Select state</option>
+                        <option value="Karnataka" data-i18n="karnataka">Karnataka</option>
+                        <option value="Maharashtra" data-i18n="maharashtra">Maharashtra</option>
+                        <option value="Telangana" data-i18n="telangana">Telangana</option>
+                        <option value="Andhra Pradesh" data-i18n="andhra">Andhra Pradesh</option>
+                        <option value="Tamil Nadu" data-i18n="tamil">Tamil Nadu</option>
+                        <option value="Kerala" data-i18n="kerala">Kerala</option>
+                        <option value="Other" data-i18n="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label data-i18n="category">Category *</label>
+                    <select id="category" required>
+                        <option value="" data-i18n="selectCategory">Select category</option>
+                        <option value="General">General</option>
+                        <option value="OBC">OBC</option>
+                        <option value="SC">SC</option>
+                        <option value="ST">ST</option>
+                        <option value="EWS">EWS</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label data-i18n="income">Annual Family Income (₹) *</label>
+                    <input id="income" type="number" min="0"
+                    required placeholder="Example: 150000">
+                </div>
+
+                <div class="field">
+                    <label data-i18n="education">Education Level *</label>
+                    <select id="education" required>
+                        <option value="" data-i18n="selectEducation">Select education</option>
+                        <option value="PUC">PUC</option>
+                        <option value="Diploma">Diploma</option>
+                        <option value="Undergraduate" data-i18n="undergraduate">Undergraduate</option>
+                        <option value="Postgraduate" data-i18n="postgraduate">Postgraduate</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label data-i18n="course">Course / Branch *</label>
+                    <input id="course" type="text" required
+                    placeholder="Example: B.Tech AIML"
+                    data-placeholder="coursePlaceholder">
+                </div>
+
+                <div class="field">
+                    <label data-i18n="year">Current Study Year *</label>
+                    <select id="year" required>
+                        <option value="" data-i18n="selectYear">Select year</option>
+                        <option value="1st Year" data-i18n="first">1st Year</option>
+                        <option value="2nd Year" data-i18n="second">2nd Year</option>
+                        <option value="3rd Year" data-i18n="third">3rd Year</option>
+                        <option value="4th Year" data-i18n="fourth">4th Year</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label data-i18n="marks">Previous Exam Marks (%) *</label>
+                    <input id="marks" type="number" min="0"
+                    max="100" step="0.01" required
+                    placeholder="Example: 85">
+                </div>
+
+                <div class="field">
+                    <label data-i18n="college">College Type</label>
+                    <select id="college">
+                        <option value="Government" data-i18n="government">Government</option>
+                        <option value="Private" data-i18n="private">Private</option>
+                        <option value="Aided" data-i18n="aided">Aided</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label data-i18n="hostel">Accommodation</label>
+                    <select id="hostel">
+                        <option value="Day Scholar" data-i18n="dayScholar">Day Scholar</option>
+                        <option value="Hosteller" data-i18n="hosteller">Hosteller</option>
+                    </select>
+                </div>
+
             </div>
 
-            <div class="form-group">
-                <label id="lbl-edu">Education / Status</label>
-                <select id="education">
-                    <option value="all" id="opt-edu-all">All Levels</option>
-                    <option value="school" id="opt-edu-school">School (Class 1 - 12)</option>
-                    <option value="undergrad" id="opt-edu-ug">Undergraduate / Diploma / Degree</option>
-                    <option value="postgrad" id="opt-edu-pg">Postgraduate</option>
-                    <option value="graduate_unemployed" id="opt-edu-unemp">Unemployed Graduate / Diploma</option>
-                    <option value="citizen" id="opt-edu-cit">Household / Farmer / Citizen</option>
-                </select>
+            <div class="notice" data-i18n="privacy">
+                Your information is processed in this browser.
+                Do not enter Aadhaar numbers, bank account details
+                or passwords.
             </div>
 
-            <div class="form-group">
-                <label id="lbl-income">Annual Family Income (₹)</label>
-                <input type="number" id="income" placeholder="e.g. 180000">
+            <div class="buttons">
+
+                <button type="button" class="btn secondary"
+                onclick="showScreen('home')"
+                data-i18n="back">← Back</button>
+
+                <button type="submit" class="btn"
+                data-i18n="find">Find My Scholarships →</button>
+
             </div>
 
-            <div class="form-group">
-                <label id="lbl-cat">Social Category</label>
-                <select id="category">
-                    <option value="all" id="opt-cat-all">All Categories</option>
-                    <option value="General">General / EWS</option>
-                    <option value="OBC">OBC (Cat-1, 2A, 2B, 3A, 3B)</option>
-                    <option value="SC/ST">SC / ST</option>
-                </select>
-            </div>
+        </form>
+    </div>
+</section>
 
-            <div class="form-group">
-                <label id="lbl-gender">Gender</label>
-                <select id="gender">
-                    <option value="all" id="opt-gen-all">All Genders</option>
-                    <option value="Female" id="opt-gen-f">Female</option>
-                    <option value="Male" id="opt-gen-m">Male</option>
-                </select>
-            </div>
-        </div>
+<!-- INTERFACE 3: RESULTS -->
 
-        <div class="btn-row">
-            <button class="btn-primary" id="btn-submit" onclick="filterSchemes()">Find Eligible Schemes</button>
-            <button class="btn-reset" id="btn-reset" onclick="resetForm()">Reset</button>
-        </div>
+<section id="results" class="screen">
+
+    <h2 data-i18n="resultTitle">Your Scholarship Results 🎓</h2>
+
+    <p class="subtitle" id="welcomeMessage"></p>
+
+    <div id="resultList"></div>
+
+    <div style="text-align:center;margin-top:30px">
+
+        <button class="btn secondary"
+        onclick="showScreen('details')"
+        data-i18n="edit">Edit Details</button>
+
+        <button class="btn" onclick="resetProgram()"
+        data-i18n="restart">Start Again</button>
+
     </div>
 
-    <div class="results-header">
-        <h2 id="resultCount">Showing Eligible Schemes</h2>
-        <input type="text" id="keyword" class="search-bar" placeholder="Search scheme..." onkeyup="filterSchemes()">
+    <div class="notice" data-i18n="disclaimer"
+    style="max-width:850px;margin:25px auto">
+        Results are preliminary demonstration matches, not confirmed eligibility decisions.
     </div>
 
-    <div class="tabs">
-        <div class="tab active" id="tab-all" onclick="setTab('All', this)">All Schemes</div>
+</section>
+
+<footer>
+    <h3>SchemeSync</h3>
+    <p data-i18n="tagline">Find • Check • Apply</p>
+    <p data-i18n="footer">Scholarship and Government Scheme Eligibility Checker</p>
+    <p>© 2026 SchemeSync | Community Project</p>
+</footer>
+
+<script>
+
+// ENGLISH AND KANNADA TRANSLATIONS
+
+const translations = {
+
+en: {
+home:"Home",
+studentDetails:"Student Details",
+welcome:"Welcome to",
+intro:"Scholarship and Government Scheme Eligibility Checker. Find scholarship opportunities based on your educational background, category and family income.",
+getStarted:"Get Started →",
+tagline:"Find • Check • Apply",
+formTitle:"Student Information",
+formSubtitle:"Enter your details to discover matching scholarships.",
+name:"Full Name *",
+namePlaceholder:"Enter your name",
+age:"Age *",
+agePlaceholder:"Enter age",
+gender:"Gender *",
+selectGender:"Select gender",
+male:"Male",
+female:"Female",
+other:"Other",
+state:"State *",
+selectState:"Select state",
+karnataka:"Karnataka",
+maharashtra:"Maharashtra",
+telangana:"Telangana",
+andhra:"Andhra Pradesh",
+tamil:"Tamil Nadu",
+kerala:"Kerala",
+category:"Category *",
+selectCategory:"Select category",
+income:"Annual Family Income (₹) *",
+education:"Education Level *",
+selectEducation:"Select education",
+undergraduate:"Undergraduate",
+postgraduate:"Postgraduate",
+course:"Course / Branch *",
+coursePlaceholder:"Example: B.Tech AIML",
+year:"Current Study Year *",
+selectYear:"Select year",
+first:"1st Year",
+second:"2nd Year",
+third:"3rd Year",
+fourth:"4th Year",
+marks:"Previous Exam Marks (%) *",
+college:"College Type",
+government:"Government",
+private:"Private",
+aided:"Aided",
+hostel:"Accommodation",
+dayScholar:"Day Scholar",
+hosteller:"Hosteller",
+privacy:"Your information is processed in this browser. Do not enter Aadhaar numbers, bank account details or passwords.",
+back:"← Back",
+find:"Find My Scholarships →",
+resultTitle:"Your Scholarship Results 🎓",
+edit:"Edit Details",
+restart:"Start Again",
+disclaimer:"Important: These are preliminary demonstration matches, not confirmed eligibility decisions. Check the latest scheme conditions and deadlines on official portals.",
+footer:"Scholarship and Government Scheme Eligibility Checker",
+hello:"Hello",
+found:"We found",
+opportunities:"sample matching opportunities.",
+noMatch:"No sample scholarships matched your details.",
+explore:"Explore other opportunities on the official portals.",
+description:"Illustrative eligibility demonstration.",
+categoryText:"Category",
+incomeText:"Demo income limit",
+marksText:"Demo minimum marks",
+visit:"Visit Official Portal →",
+invalid:"Please enter valid student information.",
+ageInvalid:"Please enter a valid age.",
+incomeInvalid:"Income cannot be negative.",
+marksInvalid:"Marks must be between 0 and 100."
+},
+
+kn: {
+home:"ಮುಖಪುಟ",
+studentDetails:"ವಿದ್ಯಾರ್ಥಿ ವಿವರಗಳು",
+welcome:"ಸ್ವಾಗತ",
+intro:"ವಿದ್ಯಾರ್ಥಿವೇತನ ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆ ಅರ್ಹತಾ ಪರಿಶೀಲಕ. ನಿಮ್ಮ ಶಿಕ್ಷಣ, ವರ್ಗ ಮತ್ತು ಕುಟುಂಬದ ಆದಾಯದ ಆಧಾರದ ಮೇಲೆ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ಹುಡುಕಿ.",
+getStarted:"ಪ್ರಾರಂಭಿಸಿ →",
+tagline:"ಹುಡುಕಿ • ಪರಿಶೀಲಿಸಿ • ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+formTitle:"ವಿದ್ಯಾರ್ಥಿಯ ಮಾಹಿತಿ",
+formSubtitle:"ಹೊಂದಾಣಿಕೆಯಾಗುವ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ಹುಡುಕಲು ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.",
+name:"ಪೂರ್ಣ ಹೆಸರು *",
+namePlaceholder:"ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+age:"ವಯಸ್ಸು *",
+agePlaceholder:"ವಯಸ್ಸನ್ನು ನಮೂದಿಸಿ",
+gender:"ಲಿಂಗ *",
+selectGender:"ಲಿಂಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+male:"ಪುರುಷ",
+female:"ಮಹಿಳೆ",
+other:"ಇತರೆ",
+state:"ರಾಜ್ಯ *",
+selectState:"ರಾಜ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+karnataka:"ಕರ್ನಾಟಕ",
+maharashtra:"ಮಹಾರಾಷ್ಟ್ರ",
+telangana:"ತೆಲಂಗಾಣ",
+andhra:"ಆಂಧ್ರ ಪ್ರದೇಶ",
+tamil:"ತಮಿಳುನಾಡು",
+kerala:"ಕೇರಳ",
+category:"ವರ್ಗ *",
+selectCategory:"ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+income:"ವಾರ್ಷಿಕ ಕುಟುಂಬದ ಆದಾಯ (₹) *",
+education:"ಶಿಕ್ಷಣದ ಹಂತ *",
+selectEducation:"ಶಿಕ್ಷಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+undergraduate:"ಪದವಿ",
+postgraduate:"ಸ್ನಾತಕೋತ್ತರ ಪದವಿ",
+course:"ಕೋರ್ಸ್ / ವಿಭಾಗ *",
+coursePlaceholder:"ಉದಾಹರಣೆ: B.Tech AIML",
+year:"ಪ್ರಸ್ತುತ ಅಧ್ಯಯನದ ವರ್ಷ *",
+selectYear:"ವರ್ಷವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+first:"1ನೇ ವರ್ಷ",
+second:"2ನೇ ವರ್ಷ",
+third:"3ನೇ ವರ್ಷ",
+fourth:"4ನೇ ವರ್ಷ",
+marks:"ಹಿಂದಿನ ಪರೀಕ್ಷೆಯ ಅಂಕಗಳು (%) *",
+college:"ಕಾಲೇಜಿನ ವಿಧ",
+government:"ಸರ್ಕಾರಿ",
+private:"ಖಾಸಗಿ",
+aided:"ಅನುದಾನಿತ",
+hostel:"ವಸತಿ ವಿಧ",
+dayScholar:"ದಿನದ ವಿದ್ಯಾರ್ಥಿ",
+hosteller:"ಹಾಸ್ಟೆಲ್ ವಿದ್ಯಾರ್ಥಿ",
+privacy:"ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿಯೇ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತದೆ. ಆಧಾರ್ ಸಂಖ್ಯೆ, ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರಗಳು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಬೇಡಿ.",
+back:"← ಹಿಂದೆ",
+find:"ನನ್ನ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ಹುಡುಕಿ →",
+resultTitle:"ನಿಮ್ಮ ವಿದ್ಯಾರ್ಥಿವೇತನ ಫಲಿತಾಂಶಗಳು 🎓",
+edit:"ವಿವರಗಳನ್ನು ತಿದ್ದುಪಡಿ ಮಾಡಿ",
+restart:"ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
+disclaimer:"ಮುಖ್ಯ ಸೂಚನೆ: ಇವು ಪ್ರಾಥಮಿಕ ಮಾದರಿ ಹೊಂದಾಣಿಕೆಗಳು ಮಾತ್ರ; ಅಧಿಕೃತ ಅರ್ಹತೆಯ ನಿರ್ಧಾರಗಳಲ್ಲ. ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿ ಯೋಜನೆಯ ಷರತ್ತುಗಳು ಮತ್ತು ಕೊನೆಯ ದಿನಾಂಕಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+footer:"ವಿದ್ಯಾರ್ಥಿವೇತನ ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆ ಅರ್ಹತಾ ಪರಿಶೀಲಕ",
+hello:"ನಮಸ್ಕಾರ",
+found:"ನಿಮ್ಮ ವಿವರಗಳಿಗೆ ಹೊಂದಾಣಿಕೆಯಾದ",
+opportunities:"ಮಾದರಿ ಯೋಜನೆಗಳು ಕಂಡುಬಂದಿವೆ.",
+noMatch:"ನಿಮ್ಮ ವಿವರಗಳಿಗೆ ಯಾವುದೇ ಮಾದರಿ ವಿದ್ಯಾರ್ಥಿವೇತನ ಹೊಂದಾಣಿಕೆಯಾಗಿಲ್ಲ.",
+explore:"ಇತರ ಅವಕಾಶಗಳಿಗಾಗಿ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+description:"ಉದಾಹರಣೆಯ ಅರ್ಹತಾ ಮಾಹಿತಿ.",
+categoryText:"ವರ್ಗ",
+incomeText:"ಮಾದರಿ ಆದಾಯದ ಮಿತಿ",
+marksText:"ಮಾದರಿ ಕನಿಷ್ಠ ಅಂಕಗಳು",
+visit:"ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿ →",
+invalid:"ದಯವಿಟ್ಟು ಸರಿಯಾದ ವಿದ್ಯಾರ್ಥಿ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.",
+ageInvalid:"ದಯವಿಟ್ಟು ಸರಿಯಾದ ವಯಸ್ಸನ್ನು ನಮೂದಿಸಿ.",
+incomeInvalid:"ಆದಾಯವು ಋಣಾತ್ಮಕವಾಗಿರಬಾರದು.",
+marksInvalid:"ಅಂಕಗಳು 0 ರಿಂದ 100ರ ನಡುವೆ ಇರಬೇಕು."
+}
+
+};
+
+// CURRENT LANGUAGE
+
+let currentLanguage = "en";
+
+// CHANGE ALL VISIBLE TEXT
+
+function changeLanguage(language) {
+
+    currentLanguage = language;
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n");
+
+        element.textContent = translations[language][key];
+
+    });
+
+    document.querySelectorAll("[data-placeholder]").forEach(element => {
+
+        const key = element.getAttribute("data-placeholder");
+
+        element.placeholder = translations[language][key];
+
+    });
+
+    if (lastStudent) {
+        displayResults(lastStudent,lastMatches);
+    }
+}
+
+// NAVIGATION
+
+function showScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// SAMPLE SCHOLARSHIP DATABASE
+// Demonstration rules only, not official government rules.
+
+const scholarships = [
+
+{
+name:{
+en:"SC Post-Matric Scholarship (Demo)",
+kn:"SC ಮೆಟ್ರಿಕ್ ನಂತರದ ವಿದ್ಯಾರ್ಥಿವೇತನ (ಮಾದರಿ)"
+},
+categories:["SC"],
+maxIncome:250000,
+minMarks:0,
+gender:"Any",
+link:"https://scholarships.gov.in/",
+description:{
+en:"Illustrative post-matric support for SC students.",
+kn:"SC ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಮೆಟ್ರಿಕ್ ನಂತರದ ನೆರವಿನ ಮಾದರಿ ಯೋಜನೆ."
+}
+},
+
+{
+name:{
+en:"ST Post-Matric Scholarship (Demo)",
+kn:"ST ಮೆಟ್ರಿಕ್ ನಂತರದ ವಿದ್ಯಾರ್ಥಿವೇತನ (ಮಾದರಿ)"
+},
+categories:["ST"],
+maxIncome:250000,
+minMarks:0,
+gender:"Any",
+link:"https://scholarships.gov.in/",
+description:{
+en:"Illustrative post-matric support for ST students.",
+kn:"ST ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಮೆಟ್ರಿಕ್ ನಂತರದ ನೆರವಿನ ಮಾದರಿ ಯೋಜನೆ."
+}
+},
+
+{
+name:{
+en:"OBC Education Assistance (Demo)",
+kn:"OBC ಶಿಕ್ಷಣ ಸಹಾಯ (ಮಾದರಿ)"
+},
+categories:["OBC"],
+maxIncome:250000,
+minMarks:0,
+gender:"Any",
+link:"https://scholarships.gov.in/",
+description:{
+en:"Illustrative education assistance for OBC students.",
+kn:"OBC ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಶಿಕ್ಷಣ ಸಹಾಯದ ಮಾದರಿ ಯೋಜನೆ."
+}
+},
+
+{
+name:{
+en:"EWS Education Support (Demo)",
+kn:"EWS ಶಿಕ್ಷಣ ನೆರವು (ಮಾದರಿ)"
+},
+categories:["EWS"],
+maxIncome:250000,
+minMarks:0,
+gender:"Any",
+link:"https://www.myscheme.gov.in/",
+description:{
+en:"Illustrative income-based education support.",
+kn:"ಆದಾಯ ಆಧಾರಿತ ಶಿಕ್ಷಣ ನೆರವಿನ ಮಾದರಿ ಯೋಜನೆ."
+}
+},
+
+{
+name:{
+en:"Merit Based Scholarship (Demo)",
+kn:"ಅರ್ಹತೆ ಆಧಾರಿತ ವಿದ್ಯಾರ್ಥಿವೇತನ (ಮಾದರಿ)"
+},
+categories:["General","OBC","SC","ST","EWS"],
+maxIncome:1000000,
+minMarks:75,
+gender:"Any",
+link:"https://scholarships.gov.in/",
+description:{
+en:"Illustrative merit-based scholarship opportunity.",
+kn:"ಅಂಕಗಳ ಆಧಾರದ ಮೇಲಿನ ವಿದ್ಯಾರ್ಥಿವೇತನದ ಮಾದರಿ ಅವಕಾಶ."
+}
+},
+
+{
+name:{
+en:"Girls Education Support (Demo)",
+kn:"ಹೆಣ್ಣುಮಕ್ಕಳ ಶಿಕ್ಷಣ ನೆರವು (ಮಾದರಿ)"
+},
+categories:["General","OBC","SC","ST","EWS"],
+maxIncome:1000000,
+minMarks:0,
+gender:"Female",
+link:"https://www.myscheme.gov.in/",
+description:{
+en:"Illustrative education support for female students.",
+kn:"ವಿದ್ಯಾರ್ಥಿನಿಯರಿಗೆ ಶಿಕ್ಷಣ ನೆರವಿನ ಮಾದರಿ ಅವಕಾಶ."
+}
+}
+
+];
+
+let lastStudent = null;
+let lastMatches = [];
+
+// FORM SUBMISSION
+
+document.getElementById("studentForm")
+.addEventListener("submit",function(event) {
+
+    event.preventDefault();
+
+    const student = {
+        name:document.getElementById("name").value.trim(),
+        age:Number(document.getElementById("age").value),
+        gender:document.getElementById("gender").value,
+        state:document.getElementById("state").value,
+        category:document.getElementById("category").value,
+        income:Number(document.getElementById("income").value),
+        education:document.getElementById("education").value,
+        course:document.getElementById("course").value.trim(),
+        year:document.getElementById("year").value,
+        marks:Number(document.getElementById("marks").value)
+    };
+
+    const t = translations[currentLanguage];
+
+    if (!student.name || !student.course ||
+        !student.age || student.age < 1 ||
+        student.income < 0 ||
+        student.marks < 0 || student.marks > 100) {
+
+        alert(t.invalid);
+        return;
+    }
+
+    lastStudent = student;
+
+    lastMatches = scholarships.filter(scheme => {
+
+        return scheme.categories.includes(student.category) &&
+        student.income <= scheme.maxIncome &&
+        student.marks >= scheme.minMarks &&
+        (scheme.gender === "Any" ||
+         scheme.gender === student.gender);
+
+    });
+
+    displayResults(student,lastMatches);
+
+    showScreen("results");
+
+});
+
+// DISPLAY RESULTS IN SELECTED LANGUAGE
+
+function displayResults(student,matched) {
+
+    const t = translations[currentLanguage];
+
+    document.getElementById("welcomeMessage").textContent =
+        t.hello + " " + student.name + "! " +
+        t.found + " " + matched.length + " " + t.opportunities;
+
+    const resultList = document.getElementById("resultList");
+
+    resultList.innerHTML = "";
+
+    if (matched.length === 0) {
+
+        const box = document.createElement("div");
+        box.className = "no-result";
+
+        const title = document.createElement("h3");
+        title.textContent = t.noMatch;
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = t.explore;
+
+        const link1 = document.createElement("a");
+        link1.href = "https://scholarships.gov.in/";
+        link1.target = "_blank";
+        link1.rel = "noopener";
+        link1.textContent = "National Scholarship Portal";
+
+        const link2 = document.createElement("a");
+        link2.href = "https://www.myscheme.gov.in/";
+        link2.target = "_blank";
+        link2.rel = "noopener";
+        link2.textContent = "MyScheme";
+
+        box.append(title,paragraph,link1,
+            document.createElement("br"),link2);
+
+        resultList.appendChild(box);
+
+        return;
+    }
+
+    matched.forEach((scheme,index) => {
+
+        const card = document.createElement("div");
+        card.className = "result-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent =
+            "🎓 " + (index+1) + ". " +
+            scheme.name[currentLanguage];
+
+        const description = document.createElement("p");
+        description.textContent =
+            scheme.description[currentLanguage];
+
+        const category = document.createElement("p");
+        category.textContent =
+            t.categoryText + ": " + student.category;
+
+        const income = document.createElement("p");
+        income.textContent =
+            t.incomeText + ": ₹" +
+            scheme.maxIncome.toLocaleString("en-IN");
+
+        const marks = document.createElement("p");
+        marks.textContent =
+            t.marksText + ": " + scheme.minMarks + "%";
+
+        const link = document.createElement("a");
+        link.href = scheme.link;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = t.visit;
+
+        card.append(
+            heading,description,category,
+            income,marks,link
+        );
+
+        resultList.appendChild(card);
+
+    });
+}
+
+// RESET
+
+function resetProgram() {
+
+    document.getElementById("studentForm").reset();
+
+    lastStudent = null;
+    lastMatches = [];
+
+    document.getElementById("resultList").innerHTML = "";
+
+    showScreen("home");
+}
+
+// INITIAL LANGUAGE
+
+changeLanguage("en");
+
+</script>
+
+</body>
+</html>
